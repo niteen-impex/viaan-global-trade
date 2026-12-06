@@ -107,6 +107,9 @@
             <button type="submit" class="btn btn-primary" [disabled]="status() === 'sending'">
               {{ status() === 'sending' ? 'Sending…' : 'Submit Enquiry' }}
             </button>
+            @if (slow()) {
+              <small class="muted">Waking up our server, this can take up to a minute on the first enquiry…</small>
+            }
             <a class="btn btn-whatsapp" [href]="whatsappLink()" target="_blank" rel="noopener">Ask on WhatsApp</a>
           </div>
         </form>

@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { PRODUCTS, SITE } from '../../site.config';
+import { API_URL } from '../../api.config';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
@@ -25,6 +26,7 @@ export class Enquiry {
 
   protected readonly status = signal<Status>('idle');
   protected readonly errorMsg = signal('');
+  protected readonly slow = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -71,36 +73,29 @@ export class Enquiry {
       v.message,
     ].join('\n');
 
-    // No key configured → open the visitor's email app with the enquiry pre-filled.
-    if (!this.site.web3formsAccessKey) {
-      const subject = encodeURIComponent(`Enquiry: ${v.product} — ${v.name}`);
-      window.location.href = `mailto:${this.site.email}?subject=${subject}&body=${encodeURIComponent(summary)}`;
-      this.status.set('success');
-      return;
-    }
-
     this.status.set('sending');
+    this.slow.set(false);
+    // The free server sleeps when idle; tell the visitor if waking it takes a while.
+    const slowTimer = setTimeout(() => this.slow.set(true), 6000);
     try {
-      const res = await firstValueFrom(
-        this.http.post<{ success: boolean; message?: string }>('https://api.web3forms.com/submit', {
-          access_key: this.site.web3formsAccessKey,
-          subject: `New enquiry: ${v.product} from ${v.name} (${v.country})`,
-          from_name: this.site.company + ' Website',
-          replyto: v.email,
-          ...v,
-          botcheck: undefined,
-          consent: undefined,
-        }),
-      );
-      if (res.success) {
-        this.status.set('success');
-        this.form.reset();
-      } else {
-        throw new Error(res.message ?? 'Submission failed');
-      }
+      await firstValueFrom(this.http.post<{ id: number; message: string }>(`${API_URL}/api/enquiries`, v));
+      this.status.set('success');
+      this.form.reset();
     } catch (e) {
-      this.errorMsg.set(e instanceof Error ? e.message : 'Something went wrong.');
+      // Backend unreachable → fall back to email so the enquiry is never lost.
+      if (e instanceof HttpErrorResponse && e.status === 0) {
+        const subject = encodeURIComponent(`Enquiry: ${v.product} — ${v.name}`);
+        window.location.href = `mailto:${this.site.email}?subject=${subject}&body=${encodeURIComponent(summary)}`;
+        this.status.set('success');
+        return;
+      }
+      const body = e instanceof HttpErrorResponse ? e.error : null;
+      const fields = body?.fieldErrors ? Object.keys(body.fieldErrors).join(', ') : '';
+      this.errorMsg.set((body?.message ?? 'Something went wrong') + (fields ? `: ${fields}` : ''));
       this.status.set('error');
+    } finally {
+      clearTimeout(slowTimer);
+      this.slow.set(false);
     }
   }
 
