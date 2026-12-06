@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Viaan Global Trade. All rights reserved.
+
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SITE } from '../../site.config';

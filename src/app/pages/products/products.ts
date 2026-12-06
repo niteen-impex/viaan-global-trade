@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Viaan Global Trade. All rights reserved.
+
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PRODUCTS } from '../../site.config';

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Viaan Global Trade. All rights reserved.
+
 /**
  * ONE PLACE TO EDIT YOUR BUSINESS DETAILS.
  * Change the values below and every page updates automatically.

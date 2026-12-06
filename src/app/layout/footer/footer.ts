@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Viaan Global Trade. All rights reserved.
+
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../../site.config';
@@ -37,11 +39,10 @@ import { SITE } from '../../site.config';
           </div>
         </div>
       </div>
-      <div class="container copyright">© {{ year }} {{ site.company }}. All rights reserved.</div>
+      <div class="container copyright">Copyright (c) 2026 Viaan Global Trade. All rights reserved.</div>
     </footer>
   `,
 })
 export class Footer {
   protected readonly site = SITE;
-  protected readonly year = new Date().getFullYear();
 }

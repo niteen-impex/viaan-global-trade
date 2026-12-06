@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Viaan Global Trade. All rights reserved.
+
 /**
  * Address of the Spring Boot backend.
  * After deploying on Render, paste your service URL into PRODUCTION_API_URL (no trailing slash).

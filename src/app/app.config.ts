@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Viaan Global Trade. All rights reserved.
+
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
