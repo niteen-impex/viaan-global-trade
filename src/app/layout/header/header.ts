@@ -17,7 +17,10 @@ import { SITE } from '../../site.config';
       <div class="container nav-inner">
         <a routerLink="/" class="brand" (click)="open.set(false)">
           <img src="favicon.svg" alt="" width="36" height="36" />
-          <span>{{ site.company }}</span>
+          <span class="brand-lockup">
+            <span class="brand-name">{{ brandName }}</span>
+            <span class="brand-descriptor">{{ brandDescriptor }}</span>
+          </span>
         </a>
 
         <button
@@ -41,7 +44,7 @@ import { SITE } from '../../site.config';
               >{{ link.label }}</a
             >
           }
-          <a routerLink="/enquiry" class="btn btn-accent nav-cta" (click)="open.set(false)">Get a Quote</a>
+          <a routerLink="/enquiry" class="btn btn-primary nav-cta" (click)="open.set(false)">Get a Quote</a>
         </nav>
       </div>
     </header>
@@ -49,6 +52,8 @@ import { SITE } from '../../site.config';
 })
 export class Header {
   protected readonly site = SITE;
+  protected readonly brandName = SITE.company.split(' ')[0] ?? SITE.company;
+  protected readonly brandDescriptor = SITE.company.split(' ').slice(1).join(' ');
   protected readonly open = signal(false);
   protected readonly links = [
     { path: '/', label: 'Home' },
