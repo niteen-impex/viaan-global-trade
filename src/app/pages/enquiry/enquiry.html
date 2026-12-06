@@ -38,11 +38,20 @@
               <input type="tel" formControlName="phone" autocomplete="tel" placeholder="+1 555 123 4567" [class.err]="invalid('phone')" />
               @if (invalid('phone')) { <small>Enter a valid phone number with country code.</small> }
             </label>
-            <label>
-              Country *
-              <input type="text" formControlName="country" autocomplete="country-name" [class.err]="invalid('country')" />
+            <div class="country-field">
+              <label for="enquiry-country">Country *</label>
+              <input id="enquiry-country" type="text" formControlName="country" autocomplete="country-name" [class.err]="invalid('country')" />
               @if (invalid('country')) { <small>Please enter your country.</small> }
-            </label>
+              <p class="ip-address-display">
+                <strong>IP Address:</strong>
+                {{ form.controls.ipAddress.value || (locatingLocation() ? 'Detecting…' : 'Unavailable') }}
+              </p>
+              <small class="location-disclosure">
+                ipapi.co estimates your country and api4.ipify.org detects IPv4. Both receive your IP, which is included with your enquiry. You can edit the country.
+              </small>
+              @if (locatingLocation()) { <small class="location-status">Detecting country and IPv4 address…</small> }
+              @if (locationError()) { <small class="location-error">{{ locationError() }}</small> }
+            </div>
             <label>
               Enquiry type *
               <select formControlName="enquiryType">

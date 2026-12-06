@@ -163,6 +163,11 @@ button, input, select, textarea { font: inherit; }
 .form-card h2 { font-size: 1.25rem; margin-top: 8px; }
 .form-card h2:not(:first-child) { border-top: 1px solid var(--border); padding-top: 22px; margin-top: 24px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-bottom: 24px; }
+.country-field { display: flex; flex-direction: column; gap: 7px; }
+.location-disclosure, .location-status, .location-error { font-size: 0.76rem; font-weight: 400; }
+.location-disclosure { color: var(--muted); }
+.location-status { color: var(--primary); }
+.location-error { color: #b42318; }
 .qty-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
 label { display: flex; flex-direction: column; gap: 7px; font-weight: 600; font-size: 0.9rem; }
 input, select, textarea {
@@ -171,6 +176,8 @@ input, select, textarea {
 }
 input::placeholder, textarea::placeholder { color: #8993a3; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11,61,145,0.12); }
+.ip-address-display { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.ip-address-display strong { color: var(--text); }
 input.err, select.err, textarea.err { border-color: #d93025; }
 label small, .err-text { color: #d93025; font-weight: 400; font-size: 0.8rem; }
 .consent { flex-direction: row; align-items: center; gap: 10px; margin-top: 16px; }
