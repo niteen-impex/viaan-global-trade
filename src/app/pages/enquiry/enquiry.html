@@ -47,7 +47,7 @@
                 {{ form.controls.ipAddress.value || (locatingLocation() ? 'Detecting…' : 'Unavailable') }}
               </p>
               <small class="location-disclosure">
-                ipapi.co estimates your country and api4.ipify.org detects IPv4. Both receive your IP, which is included with your enquiry. You can edit the country.
+                Your IP helps estimate your country and is included with your enquiry for spam checks. You can edit the country.
               </small>
               @if (locatingLocation()) { <small class="location-status">Detecting country and IPv4 address…</small> }
               @if (locationError()) { <small class="location-error">{{ locationError() }}</small> }
