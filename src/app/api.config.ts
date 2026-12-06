@@ -1,8 +1,8 @@
 /**
- * Address of the Spring Boot backend (global-trade-api).
+ * Address of the Spring Boot backend.
  * After deploying on Render, paste your service URL into PRODUCTION_API_URL (no trailing slash).
  */
-const PRODUCTION_API_URL = 'https://global-trade-api.onrender.com';
+const PRODUCTION_API_URL = 'https://viaanglobaltrade.onrender.com';
 const LOCAL_API_URL = 'http://localhost:8080';
 
 const isLocal =
