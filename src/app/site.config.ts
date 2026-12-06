@@ -14,7 +14,7 @@ export interface SocialLink {
 export const SITE = {
   company: 'Viaan Global Trade Exim',
   tagline: 'Connecting Indian quality with global markets',
-  email: 'info@viaanglobaltrade.com',
+  email: 'sales@viaanglobaltrade.com',
   phone: '+91 7709000000',
   whatsapp: '917709000000', // country code + number, digits only
   address: 'Global Trade Center, Pune - 411057',
